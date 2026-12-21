@@ -108,7 +108,7 @@ const NM={gw:'Guide wall',pile:'Secant piles',cb:'Capping beam',anc:'Anchors',st
 const $=i=>document.getElementById(i),day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},fd=(s,o)=>day(s).toLocaleDateString('en-GB',o||{day:'numeric',month:'short'}),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sec=[],m=[];SEG.forEach(([s,a,b])=>{for(let i=a;i<=b;i++)sec[i]=s});
-const all=Array.from({length:N},(_,i)=>i+1),SP=i=>sec[i]=='D'||sec[i]=='E1'?.85:.75,SUM=all.reduce((t,i)=>t+SP(i),0),ids=s=>all.filter(i=>sec[i]==s),pc=(a,b)=>a==b?100:Math.min(99,Math.round(a/b*100))+0,x=(a,b)=>pc(a,b)+'%';
+const all=Array.from({length:N},(_,i)=>i+1),SP=i=>sec[i]=='D'||sec[i]=='E1'?.85:.75,SUM=all.reduce((t,i)=>t+SP(i),0),ids=s=>all.filter(i=>sec[i]==s),pc=(a,b)=>!b?0:a==b?100:Math.min(99.9,Math.round(a/b*1000)/10),x=(a,b)=>{const v=pc(a,b);return v==100?'100%':v?v.toFixed(1)+'%':'0%'};
 all.forEach(i=>m[i]=SP(i)*LEN/SUM);const qty=e=>e.r.reduce((t,[a,b=a])=>t+b-a+1,0),where=e=>e.r.map(([a,b=a])=>(PRE[e.a]||'P-')+a+(b>a?' to '+(PRE[e.a]||'P-')+b:'')).join(', ')+(e.s?', '+e.s:'');
 const secs=e=>{const z=new Set();e.r.forEach(([a,b=a])=>{for(let i=a;i<=b;i++)z.add(e.a=='anc'?ASEC(i):e.a=='strut'?SSEC(i):sec[i])});return[...z].join(', ')};
 const rng=l=>{const o=[];l.forEach(i=>{const p=o[o.length-1];p&&p[1]==i-1?p[1]=i:o.push([i,i])});return o.map(([a,b])=>a==b?'P-'+a:`P-${a} to P-${b}`).join(', ')};
