@@ -38,7 +38,7 @@ select{font:700 16px Arial,sans-serif;color:var(--ink);background:var(--bg);bord
 #tabS .nt{font-size:12px;color:var(--mut);margin-top:2px}
 #tabS .dts{display:grid;grid-template-columns:1fr 1fr;border-top:1px dashed var(--line);margin-top:8px;padding-top:6px;font-size:12px;color:var(--mut)}#tabS .dts b{display:block;font-size:14px;color:var(--ink)}
 #tabS .sd td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-#lay .g{stroke:var(--soft)}#lay .hl{stroke:var(--bg)}#lay .ns{stroke:var(--no)}#lay .tg rect{fill:var(--bg);stroke:var(--mut)}#lay .tg text{fill:var(--mut)}#lay .cx{fill:var(--mut);opacity:.7}#lay .bd circle{fill:var(--bg)}#lay .bd text{fill:var(--ink)}
+#lay .g{stroke:var(--soft)}#lay .hl{stroke:var(--bg)}#lay .ns{stroke:var(--no)}#lay .cbl{stroke:var(--ink)}#lay .tg rect{fill:var(--bg);stroke:var(--mut)}#lay .tg text{fill:var(--mut)}#lay .cx{fill:var(--mut);opacity:.7}#lay .bd circle{fill:var(--bg)}#lay .bd text{fill:var(--ink)}
 @media(max-width:620px){#tabS .sg{grid-template-columns:minmax(0,1fr)}}
 @media print{.tabs{display:none}}
 </style></head><body><main>
@@ -58,7 +58,7 @@ select{font:700 16px Arial,sans-serif;color:var(--ink);background:var(--bg);bord
 <div class="sk"><div><span class="sm">GUIDE WALL</span><b id="sGw"></b><span class="sm" id="sGwn"></span></div><div><span class="sm">SECANT PILES</span><b id="sPl"></b><span class="sm" id="sPln"></span></div></div>
 <div class="box"><h2>Key plan</h2><img class="kp" src="layout.jpg" alt="Dutco shoring stages layout for Part 1A"><div class="sl" id="sLeg"></div></div>
 <div class="box"><h2>Layout</h2><svg id="lay" viewBox="260 450 1760 580" role="img" aria-label="Part 1A shoring wall coloured by stage and progress" style="width:100%;display:block;font-family:Arial,sans-serif"></svg>
-<div class="sl"><span><i class="ln" style="background:var(--no)"></i>Not started</span><span><i class="ln" style="background:#16a34a;opacity:.4"></i>Guide wall done</span><span><i class="ln" style="background:#16a34a;height:10px"></i>Piles cast</span><span>Colour = stage (1 to 5)</span></div></div>
+<div class="sl"><span><i class="ln" style="background:var(--no)"></i>Not started</span><span><i class="ln" style="background:#16a34a;opacity:.4"></i>Guide wall done</span><span><i class="ln" style="background:#16a34a;height:10px"></i>Piles cast</span><span><i class="ln" style="background:var(--ink);height:4px"></i>Capping beam cast</span><span>Colour = stage (1 to 5)</span></div></div>
 <div class="sg" id="sCards"></div>
 </div>
 </main><script>{
@@ -91,6 +91,8 @@ const EVENTS=[
 {d:'2026-12-18',a:'pile',r:[[126],[225],[229],[416],[420],[424],[428],[432],[631],[633],[635],[637],[641],[645],[649],[653],[657],[661]],note:'7 primary, 11 secondary',sec:[126,631,633,635,637,641,645,649,653,657,661]},
 {d:'2026-12-19',a:'pile',r:[[122],[394],[396],[398],[400],[402],[404],[406],[408],[410],[412],[414],[418],[484]],note:'13 primary, 1 secondary',sec:[122]},
 {d:'2026-12-21',a:'pile',r:[[72,74],[76,78],[80,82],[84,86],[88,90],[120],[124],[218],[222],[226],[230],[234],[242],[246],[249]],note:'6 primary, 19 secondary',sec:[72,74,76,78,80,82,84,86,88,90,120,124,218,222,226,230,234,242,246]},
+{d:'2026-12-22',a:'pile',r:[[1],[5],[9],[13],[17],[216],[220],[228],[232],[244],[248]],note:'5 primary, 6 secondary',sec:[216,220,228,232,244,248]},
+{d:'2026-12-22',a:'cb',r:[[730,754]]},
 ];
 /* from: first recorded day, closed: 'YYYY-MM-DD' once released */
 const ISSUES=[{from:'2026-12-04',closed:'2026-12-10',rel:'Pre-start (zero) inspection approved. Secant pile drilling starts today, with a night shift.',short:'Pile drilling on hold: pre-start inspection pending.',t:'Pre-start (zero) inspection not yet carried out',x:'Secant pile drilling cannot start before it.',need:'Inspection carried out and drilling released.',tgt:'Inspection scheduled for Thursday 10 Dec. Drilling may start the same day.'}];
@@ -167,9 +169,9 @@ const sMon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','D
 const sPc=(a,b)=>{const v=b?Math.round(a/b*1000)/10:0;return (v?v.toFixed(1):'0')+'%'};
 document.getElementById('sLeg').innerHTML=S_ST.map(s=>`<span><i style="background:${s.c}"></i><b>Stage ${s.n}</b> \u00b7 ${s.name} \u00b7 ${s.len} m</span>`).join('');
 function stg(upto){
- const gw={},pl={};
+ const gw={},pl={},cbm={};
  EVENTS.filter(e=>e.d<=upto).forEach(e=>{const nums=[];e.r.forEach(r=>{for(let p=r[0];p<=r[r.length-1];p++)nums.push(p)});
-  if(e.a==='gw')nums.forEach(p=>{if(!gw[p])gw[p]=e.d});if(e.a==='pile')nums.forEach(p=>{if(!pl[p])pl[p]=e.d})});
+  if(e.a==='gw')nums.forEach(p=>{if(!gw[p])gw[p]=e.d});if(e.a==='pile')nums.forEach(p=>{if(!pl[p])pl[p]=e.d});if(e.a==='cb')nums.forEach(p=>{if(!cbm[p])cbm[p]=e.d})});
  const N=Object.keys(SXY).length,G=Object.keys(gw).length,L=Object.keys(pl).length;
  document.getElementById('sGw').textContent=sPc(G,N);document.getElementById('sGwn').textContent=` ${G} of ${N} piles`;
  document.getElementById('sPl').textContent=sPc(L,N);document.getElementById('sPln').textContent=` ${L} of ${N} piles`;
@@ -179,7 +181,7 @@ function stg(upto){
  const pts=r=>{const a=r[0],b=r[r.length-1],o=[];if(sNear(a-1,a))o.push([(SXY[a-1][0]+SXY[a][0])/2,(SXY[a-1][1]+SXY[a][1])/2]);r.forEach(p=>o.push(SXY[p]));if(sNear(b,b+1))o.push([(SXY[b+1][0]+SXY[b][0])/2,(SXY[b+1][1]+SXY[b][1])/2]);if(o.length===1)o.push([o[0][0]+3.4,o[0][1]]);return o.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')};
  const pol=(r,cls,c,w,op)=>`<polyline points="${pts(r)}" fill="none" ${cls?`class="${cls}"`:`stroke="${c}"`} stroke-width="${w}" stroke-linejoin="round"${op?` stroke-opacity="${op}"`:''}/>`;
  let o='';for(let x=150;x<2150;x+=50)o+=`<line class="g" x1="${x}" y1="420" x2="${x}" y2="1110" stroke-width="1"/>`;for(let y=420;y<1110;y+=50)o+=`<line class="g" x1="150" y1="${y}" x2="2140" y2="${y}" stroke-width="1"/>`;
- runs[2].forEach(r=>o+=pol(r,'hl','',19));runs[0].forEach(r=>o+=pol(r,'ns','',10));runs[1].forEach(r=>{o+=pol(r,'hl','',10);o+=pol(r,'',sCol[sOf[r[0]]],10,.4)});runs[2].forEach(r=>o+=pol(r,'',sCol[sOf[r[0]]],15));
+ runs[2].forEach(r=>o+=pol(r,'hl','',19));runs[0].forEach(r=>o+=pol(r,'ns','',10));runs[1].forEach(r=>{o+=pol(r,'hl','',10);o+=pol(r,'',sCol[sOf[r[0]]],10,.4)});runs[2].forEach(r=>o+=pol(r,'',sCol[sOf[r[0]]],15));let cr=[];seq.concat([0]).forEach(p=>{if(cbm[p]&&(!cr.length||cr[cr.length-1]===p-1))cr.push(p);else{if(cr.length)o+=pol(cr,'cbl','',4);cr=cbm[p]?[p]:[]}});
  const TAG={B:[1850,880],B1:[585,880],B2:[450,668],C1:[610,760],D1:[640,785],D:[800,785],E:[915,780],E1:[965,650],C:[1690,500],F:[1805,965],F1:[1500,965],G:[820,965]};
  Object.entries(TAG).forEach(([k,[x,y]])=>o+=`<g class="tg"><rect x="${x-17}" y="${y-13}" width="34" height="22" rx="4" stroke-width="1.2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="13" font-weight="700">${k}</text></g>`);
  o+='<text class="cx" x="1965" y="760" font-size="16" font-weight="700" letter-spacing="3" transform="rotate(90 1965 760)" text-anchor="middle">FUTURE ROAD</text><text class="cx" x="420" y="975" font-size="15" font-weight="700" letter-spacing="2" text-anchor="middle">EMPTY PLOT (F20)</text><text class="cx" x="1170" y="870" font-size="26" font-weight="800" letter-spacing="6" text-anchor="middle" opacity=".45">PART 1A</text>';
@@ -195,7 +197,7 @@ function stg(upto){
   return `<div class="cd" style="--c:${s.c}"><div class="ch"><h3>Stage ${s.n} \u00b7 ${s.name}</h3><b>${s.len} m</b></div><div class="mt">${s.lvl} \u00b7 Sections ${s.secs.join(', ')} \u00b7 ${P.length} piles</div>
   ${bar('Guide wall',sPc(Gs.length,P.length),Gs.length/P.length*100,`${Gs.length} of ${P.length} piles`)}
   ${bar('Secant piles',sPc(Ls.length,P.length),Ls.length/P.length*100,`${Ls.length} of ${P.length} piles`)}
-  ${bar('Capping beam','0%',0,'Not started')}${s.sup?bar(s.sup,'0%',0,'Not started'):''}
+  ${(q=>bar('Capping beam',sPc(q,P.length),q/P.length*100,q?`${q} of ${P.length} piles`:'Not started'))(P.filter(p=>cbm[p]).length)}${s.sup?bar(s.sup,'0%',0,'Not started'):''}
   <div class="dts"><div>Guide wall started<b>${g0?sFd(g0):'Not started'}</b></div><div>Piling started<b>${p0?sFd(p0):'Not started'}</b></div></div></div>`});
  cards.push(`<div class="cd sd" style="--c:var(--ink)"><div class="ch"><h3>Start dates by stage</h3></div><div class="mt">From the DBB daily updates</div><table><tr><th>Stage</th><th>Guide wall start</th><th>Piling start</th></tr>${rows.join('')}</table></div>`);
  document.getElementById('sCards').innerHTML=cards.join('');
