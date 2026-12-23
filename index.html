@@ -26,7 +26,7 @@ select{font:700 16px Arial,sans-serif;color:var(--ink);background:var(--bg);bord
 @media print{.rec{display:none}@page{size:A4;margin:9mm 11mm}body{font-size:10.5px;line-height:1.25}main{padding:0;max-width:none}h1{font-size:21px}h2{font-size:13px;margin:9px 0 2px;padding-bottom:2px;border-bottom-width:2px}.two h2{margin-top:9px}h3{font-size:11px;margin:5px 0 0}.sm,th{font-size:9.5px}th,td{padding:2px 5px}.sum{margin:6px 0 0;padding:4px 8px}#yt{margin-bottom:8px}#yt td{font-size:12px}.k b{font-size:18px}.k{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1fr 1fr}.bar{height:5px}select{appearance:none;border:0;padding:0;min-height:0;font-size:14px;text-align:right}#maps{margin-top:4px;gap:6px}tr,.sum{break-inside:avoid}h2,h3{break-after:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 .tabs{display:flex;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--ink)}.tabs button{font:700 15px Arial,sans-serif;color:var(--mut);background:none;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0;padding:10px 16px;min-height:44px;cursor:pointer}.tabs button[aria-selected=true]{color:var(--ink);background:var(--soft);border-color:var(--line)}
-#tabS .sk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}#tabS .sk div{border:1px solid var(--line);border-radius:6px;padding:10px 14px}#tabS .sk b{display:block;font-size:28px;line-height:1.2}
+#tabS .sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}#tabS .sk div{border:1px solid var(--line);border-radius:6px;padding:10px 14px}#tabS .sk b{display:block;font-size:28px;line-height:1.2}
 #tabS .box{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-top:14px}#tabS .box h2{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);border:0;padding:0}
 #tabS .kp{width:100%;display:block;background:#fff;border-radius:3px}
 #tabS .sl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--mut)}#tabS .sl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}#tabS .sl i.ln{width:22px;height:6px;border-radius:2px}
@@ -39,7 +39,7 @@ select{font:700 16px Arial,sans-serif;color:var(--ink);background:var(--bg);bord
 #tabS .dts{display:grid;grid-template-columns:1fr 1fr;border-top:1px dashed var(--line);margin-top:8px;padding-top:6px;font-size:12px;color:var(--mut)}#tabS .dts b{display:block;font-size:14px;color:var(--ink)}
 #tabS .sd td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 #lay .g{stroke:var(--soft)}#lay .hl{stroke:var(--bg)}#lay .ns{stroke:var(--no)}#lay .cbl{stroke:var(--ink)}#lay .tg rect{fill:var(--bg);stroke:var(--mut)}#lay .tg text{fill:var(--mut)}#lay .cx{fill:var(--mut);opacity:.7}#lay .bd circle{fill:var(--bg)}#lay .bd text{fill:var(--ink)}
-@media(max-width:620px){#tabS .sg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#tabS .sg{grid-template-columns:minmax(0,1fr)}#tabS .sk{gap:8px}#tabS .sk div{padding:8px 9px}#tabS .sk b{font-size:21px}}
 @media print{.tabs{display:none}}
 </style></head><body><main>
 <div class="top"><div><h1>Daily Shoring Report</h1><p class="sm">Dubai Square Mall, Package 4 Enabling Works, Part 1A, Shoring Works</p></div><div><label class="sm" for="dt">Work up to</label> <select id="dt"></select></div></div>
@@ -55,7 +55,7 @@ select{font:700 16px Arial,sans-serif;color:var(--ink);background:var(--bg);bord
 <section id="nx" hidden></section>
 <h2 class="rec">Daily record</h2><div class="scroll rec"><table class="t" id="log"></table></div></div>
 <div id="tabS" hidden>
-<div class="sk"><div><span class="sm">GUIDE WALL</span><b id="sGw"></b><span class="sm" id="sGwn"></span></div><div><span class="sm">SECANT PILES</span><b id="sPl"></b><span class="sm" id="sPln"></span></div></div>
+<div class="sk"><div><span class="sm">GUIDE WALL</span><b id="sGw"></b><span class="sm" id="sGwn"></span></div><div><span class="sm">SECANT PILES</span><b id="sPl"></b><span class="sm" id="sPln"></span></div><div><span class="sm">CAPPING BEAM</span><b id="sCb"></b><span class="sm" id="sCbn"></span></div></div>
 <div class="box"><h2>Key plan</h2><img class="kp" src="layout.jpg" alt="Dutco shoring stages layout for Part 1A"><div class="sl" id="sLeg"></div></div>
 <div class="box"><h2>Layout</h2><svg id="lay" viewBox="260 450 1760 580" role="img" aria-label="Part 1A shoring wall coloured by stage and progress" style="width:100%;display:block;font-family:Arial,sans-serif"></svg>
 <div class="sl"><span><i class="ln" style="background:var(--no)"></i>Not started</span><span><i class="ln" style="background:#16a34a;opacity:.4"></i>Guide wall done</span><span><i class="ln" style="background:#16a34a;height:10px"></i>Piles cast</span><span><i class="ln" style="background:var(--ink);height:4px"></i>Capping beam cast</span><span>Colour = stage (1 to 5)</span></div></div>
@@ -174,7 +174,7 @@ function stg(upto){
   if(e.a==='gw')nums.forEach(p=>{if(!gw[p])gw[p]=e.d});if(e.a==='pile')nums.forEach(p=>{if(!pl[p])pl[p]=e.d});if(e.a==='cb')nums.forEach(p=>{if(!cbm[p])cbm[p]=e.d})});
  const N=Object.keys(SXY).length,G=Object.keys(gw).length,L=Object.keys(pl).length;
  document.getElementById('sGw').textContent=sPc(G,N);document.getElementById('sGwn').textContent=` ${G} of ${N} piles`;
- document.getElementById('sPl').textContent=sPc(L,N);document.getElementById('sPln').textContent=` ${L} of ${N} piles`;
+ document.getElementById('sPl').textContent=sPc(L,N);document.getElementById('sPln').textContent=` ${L} of ${N} piles`;const Cb=Object.keys(cbm).length;document.getElementById('sCb').textContent=sPc(Cb,N);document.getElementById('sCbn').textContent=` ${Cb} of ${N} piles`;
  /* layout */
  const st=p=>pl[p]?2:gw[p]?1:0,seq=Object.keys(SXY).map(Number).sort((a,b)=>a-b),runs=[[],[],[]];let cur=[],cs=null,prev=null;
  seq.forEach(p=>{const s=st(p);if(prev!==null&&sNear(prev,p)&&s===cs&&sOf[p]===sOf[prev])cur.push(p);else{if(cur.length)runs[cs].push(cur);cur=[p];cs=s}prev=p});if(cur.length)runs[cs].push(cur);
