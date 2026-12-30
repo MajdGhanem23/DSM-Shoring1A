@@ -41,7 +41,23 @@ select{font:700 16px Arial,sans-serif;color:var(--ink);background:var(--bg);bord
 #lay .g{stroke:var(--soft)}#lay .hl{stroke:var(--bg)}#lay .ns{stroke:var(--no)}#lay .cbl{stroke:var(--ink)}#lay .tg rect{fill:var(--bg);stroke:var(--mut)}#lay .tg text{fill:var(--mut)}#lay .cx{fill:var(--mut);opacity:.7}#lay .bd circle{fill:var(--bg)}#lay .bd text{fill:var(--ink)}
 @media(max-width:620px){#tabS .sg{grid-template-columns:minmax(0,1fr)}#tabS .sk{gap:8px}#tabS .sk div{padding:8px 9px}#tabS .sk b{font-size:21px}}
 @media print{.tabs{display:none}}
-</style></head><body><main>
+
+/* SITE FRAME */
+body{background:var(--soft)}
+.site{background:#14202b;color:#eef1f3;border-bottom:3px solid #f5b02e}
+.site .in{max-width:1032px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site .br{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.site .br img{width:38px;height:38px;border-radius:9px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.site .br b{display:block;font-size:17px;letter-spacing:.2px}.site .br span{display:block;font-size:12.5px;color:#a8b2ba}
+.site .live{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfd6dc;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.site .live i{width:8px;height:8px;border-radius:50%;background:#3fbf7f;box-shadow:0 0 0 3px rgba(63,191,127,.25)}
+.site .live b{color:#fff}
+main{background:var(--bg);margin:20px auto 0;border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px rgba(16,24,32,.04),0 6px 24px rgba(16,24,32,.06);padding:26px 22px 40px}
+.sitef{max-width:1000px;margin:auto;padding:18px 16px 34px;font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px}
+.sitef b{color:var(--ink);font-weight:700}
+@media(max-width:640px){main{margin:0;border-radius:0;border-left:0;border-right:0;padding:18px 14px 30px}.site .in{padding:10px 14px}.site .br span{display:none}.site .live{font-size:12px;padding:5px 10px}}
+@media print{.site,.sitef{display:none}body{background:#fff}main{margin:0;border:0;box-shadow:none;padding:0}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23223344'/%3E%3Cg fill='%23f5b02e'%3E%3Ccircle cx='14' cy='38' r='7'/%3E%3Ccircle cx='50' cy='38' r='7'/%3E%3C/g%3E%3Cg fill='%235aa2f5'%3E%3Ccircle cx='26' cy='38' r='7'/%3E%3Ccircle cx='38' cy='38' r='7'/%3E%3C/g%3E%3Crect x='7' y='20' width='50' height='6' rx='2' fill='%233fbf7f'/%3E%3C/svg%3E"><meta name="theme-color" content="#14202b"></head><body><header class="site"><div class="in"><a class="br" href="./"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23223344'/%3E%3Cg fill='%23f5b02e'%3E%3Ccircle cx='14' cy='38' r='7'/%3E%3Ccircle cx='50' cy='38' r='7'/%3E%3C/g%3E%3Cg fill='%235aa2f5'%3E%3Ccircle cx='26' cy='38' r='7'/%3E%3Ccircle cx='38' cy='38' r='7'/%3E%3C/g%3E%3Crect x='7' y='20' width='50' height='6' rx='2' fill='%233fbf7f'/%3E%3C/svg%3E" alt=""><span style="display:block"><b>DSM · Part 1A Shoring</b><span>Dubai Square Mall · Package 4 Enabling Works</span></span></a><div class="live"><i></i>Live tracker · updated <b id="siteUp"></b></div></div></header><main>
 <div class="top"><div><h1>Daily Shoring Report</h1><p class="sm">Dubai Square Mall, Package 4 Enabling Works, Part 1A, Shoring Works</p></div><div><label class="sm" for="dt">Work up to</label> <select id="dt"></select></div></div>
 <div class="tabs" role="tablist"><button role="tab" id="tR" aria-selected="true">Daily Report</button><button role="tab" id="tS" aria-selected="false">Stage Tracker</button></div>
 <div id="tabR"><div id="hold"></div><h2 id="yh" class="yh"></h2><div class="scroll"><table class="t" id="yt"></table></div><div class="k" id="k"></div>
@@ -217,4 +233,4 @@ const sTab=k=>{const s=k==='S';document.getElementById('tabR').hidden=s;document
 document.getElementById('tR').onclick=()=>sTab('R');document.getElementById('tS').onclick=()=>sTab('S');
 if(location.hash==='#stages')sTab('S');
 $('dt').onchange=e=>{render(e.target.value);stg(e.target.value)};render(last);stg(last);
-}</script></body></html>
+}</script><footer class="sitef"><span>Source: <b>DBB daily piling updates</b> · Shoring layout per DBB drawing 00112</span><span>Last record: <b id="siteUp2"></b></span></footer><script>(()=>{try{const d=[...document.querySelectorAll('#dt option')].map(o=>o.value).sort().pop(),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],[y,m,dd]=d.split('-'),t=+dd+' '+M[+m-1]+' '+y;document.getElementById('siteUp').textContent=t;document.getElementById('siteUp2').textContent=t}catch(e){}})()</script></body></html>
